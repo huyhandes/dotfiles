@@ -25,6 +25,8 @@ typeset -U path
 typeset -U fpath
 
 source ${ZIM_HOME}/init.zsh
+[[ -n $CLAUDECODE ]] && setopt CLOBBER
+[[ -n $CLAUDECODE ]] && unalias ls ll l lr lx lk lt lc 2>/dev/null  # eza flags differ from ls; agents expect real ls
 fsh-alias XDG:catppuccin-macchiato -q
 
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -34,3 +36,12 @@ eval "$(mise activate zsh)"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
