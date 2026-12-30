@@ -11,7 +11,6 @@ temp_json=""
 editor=()
 
 RED='\033[0;31m'
-GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
@@ -95,9 +94,9 @@ main() {
     fi
 
     # Convert YAML back to JSON
-    echo -e "${GREEN}Converting YAML back to JSON...${NC}"
-    # Convert before writing, so a failed conversion leaves the original untouched
-    if ! yq --output-format json '.' "$temp_yaml" > "$temp_json"; then
+    # A blank or missing second line marks a compact original
+    local indent=$(awk 'NR == 2 && /[^[:space:]]/ { width = 2 } END { print width + 0 }' "$json_file")
+    if ! yq --output-format json --indent "$indent" '.' "$temp_yaml" > "$temp_json"; then
         error_exit "Failed to convert YAML back to JSON. Original file is unchanged."
     fi
     # cp rather than mv keeps the original's permissions and symlink
